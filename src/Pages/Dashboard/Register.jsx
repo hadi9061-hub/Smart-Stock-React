@@ -52,9 +52,8 @@ export default function Register() {
 
   return (
     <div
-      className="relative w-full min-h-screen flex items-center justify-center p-4"
+      className="relative w-full min-h-screen flex items-center justify-center p-4 bg-black"
       style={{
-        backgroundColor: "var(--bg)",
         color: "var(--text-dark)"
       }}
     >
@@ -62,7 +61,7 @@ export default function Register() {
       <div style={{ position: "absolute", right: "18px", top: "18px", zIndex: 30 }}>
         <ThemeToggle
           style={{
-            color: "var(--text-dark)"
+            color: "#ffffff"
           }}
         />
       </div>
@@ -79,34 +78,36 @@ export default function Register() {
         />
       </div>
 
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: "var(--bg)", opacity: 0.6 }}
-      />
-
       {/* REGISTER CARD */}
-      <div
-        className="text-center rounded-xl shadow-lg relative z-20"
-        style={{
-          backgroundColor: "var(--card)",
-          color: "var(--text-dark)",
-          width: "400px",
-          padding: "30px",
-          textAlign: "center"
-        }}
-      >
-        <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text-dark)", marginBottom: "8px" }}>
-          SMARTSTOCK
-        </h2>
-        <p className="text-sm mb-5" style={{ color: "var(--text-light)", marginBottom: "20px", fontSize: "14px" }}>
-          Create your account
-        </p>
+      <>
+        <style>{`
+          #register-email::placeholder,
+          #register-password::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+          }
+        `}</style>
+        <div
+          className="text-center rounded-xl shadow-lg relative z-20"
+          style={{
+            backgroundColor: "#6b7280",
+            color: "#ffffff",
+            width: "400px",
+            padding: "30px",
+            textAlign: "center"
+          }}
+        >
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "#ffffff", marginBottom: "8px" }}>
+            SMARTSTOCK
+          </h2>
+          <p className="text-sm mb-5" style={{ color: "#ffffff", marginBottom: "20px", fontSize: "14px" }}>
+            Create your account
+          </p>
 
         <form onSubmit={handleRegister}>
           {/* Input Fields */}
           <input
             type="email"
-            id="email"
+            id="register-email"
             placeholder="Email"
             style={{
               width: "90%",
@@ -115,8 +116,8 @@ export default function Register() {
               border: "1px solid #ccc",
               borderRadius: "8px",
               fontSize: "14px",
-              backgroundColor: "var(--card)",
-              color: "var(--text-dark)"
+              backgroundColor: "#6b7280",
+              color: "#ffffff"
             }}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -125,7 +126,7 @@ export default function Register() {
 
           <input
             type="password"
-            id="password"
+            id="register-password"
             placeholder="Password"
             style={{
               width: "90%",
@@ -134,8 +135,8 @@ export default function Register() {
               border: "1px solid #ccc",
               borderRadius: "8px",
               fontSize: "14px",
-              backgroundColor: "var(--card)",
-              color: "var(--text-dark)"
+              backgroundColor: "#6b7280",
+              color: "#ffffff"
             }}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -163,8 +164,8 @@ export default function Register() {
             style={{
               width: "100%",
               padding: "12px",
-              background: "#1e1e2d",
-              color: "white",
+              background: "#000000",
+              color: "#ffffff",
               border: "none",
               borderRadius: "8px",
               fontSize: "15px",
@@ -184,13 +185,13 @@ export default function Register() {
         </form>
 
         {/* Footer */}
-        <div className="mt-4 text-sm" style={{ color: "var(--text-light)", fontSize: "14px", marginTop: "15px" }}>
+        <div className="mt-4 text-sm" style={{ color: "#ffffff", fontSize: "14px", marginTop: "15px" }}>
           Already have an account?{" "}
           <Link
             to="/"
             className="font-semibold"
             style={{ 
-              color: "#1e1e2d",
+              color: "#ffffff",
               textDecoration: "none",
               fontWeight: "bold"
             }}
@@ -199,6 +200,7 @@ export default function Register() {
           </Link>
         </div>
       </div>
+      </>
     </div>
   );
 }

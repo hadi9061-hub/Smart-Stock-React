@@ -17,9 +17,8 @@ export default function Login() {
 
   return (
     <div
-      className="w-full min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
+      className="w-full min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-black"
       style={{
-        backgroundColor: "var(--bg)",
         color: "var(--text-dark)"
       }}
     >
@@ -27,7 +26,7 @@ export default function Login() {
       <div style={{ position: "absolute", right: "18px", top: "18px", zIndex: 30 }}>
         <ThemeToggle
           style={{
-            color: "var(--text-dark)"
+            color: "#ffffff"
           }}
         />
       </div>
@@ -43,11 +42,6 @@ export default function Login() {
           particleColor="#FFFFFF"
         />
       </div>
-
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: "var(--bg)", opacity: 0.6 }}
-      />
 
       <div className="relative z-20 flex items-center justify-center w-full">
         <LoginForm />

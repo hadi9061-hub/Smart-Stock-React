@@ -1,49 +1,8 @@
 import { useTheme } from "../ThemeContext";
-import { useEffect, useRef } from "react";
+import { Moon, Sun } from "lucide-react";
 
 export default function ThemeToggle({ id = "themeToggleBtn", className = "", style = {} }) {
   const { theme, toggleTheme } = useTheme();
-  const buttonRef = useRef(null);
-
-  useEffect(() => {
-    const btn = buttonRef.current;
-    if (!btn) return;
-
-    // Initialize the switch markup if not already done
-    if (!btn.classList.contains('theme-switch-init')) {
-      btn.innerHTML = `
-        <span class="theme-label" style="font-size:13px;margin-right:8px;opacity:0.95">Theme</span>
-        <span class="switch-track">
-          <span class="switch-thumb"></span>
-        </span>
-      `;
-      btn.style.display = 'inline-flex';
-      btn.style.alignItems = 'center';
-      btn.style.gap = '8px';
-      btn.style.width = 'auto';
-      btn.style.background = 'transparent';
-      btn.style.border = 'none';
-      btn.style.color = 'inherit';
-      btn.style.padding = '6px';
-      btn.style.cursor = 'pointer';
-      btn.classList.add('theme-switch-init');
-      btn.setAttribute('aria-label', 'Toggle theme');
-    }
-
-    // Update label based on theme
-    const label = btn.querySelector('.theme-label');
-    if (label) {
-      if (theme === 'dark') {
-        btn.setAttribute('aria-pressed', 'true');
-        btn.classList.add('on');
-        label.textContent = '🌙 Dark';
-      } else {
-        btn.setAttribute('aria-pressed', 'false');
-        btn.classList.remove('on');
-        label.textContent = '☀️ Light';
-      }
-    }
-  }, [theme]);
 
   return (
     <>
@@ -92,14 +51,46 @@ export default function ThemeToggle({ id = "themeToggleBtn", className = "", sty
           padding: 6px !important;
           cursor: pointer !important;
         }
+        .theme-icon {
+          color: white;
+          width: 14px;
+          height: 14px;
+        }
       `}</style>
       <button
-        ref={buttonRef}
         id={id}
         onClick={toggleTheme}
         className={`theme-switch ${className}`}
-        style={style}
-      />
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          width: 'auto',
+          background: 'transparent',
+          border: 'none',
+          color: 'inherit',
+          padding: '6px',
+          cursor: 'pointer',
+          ...style
+        }}
+      >
+        <span style={{ fontSize: '13px', marginRight: '8px', opacity: 0.95, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+          {theme === 'dark' ? (
+            <>
+              <Moon className="theme-icon" size={14} />
+              <span>Dark</span>
+            </>
+          ) : (
+            <>
+              <Sun className="theme-icon" size={14} />
+              <span>Light</span>
+            </>
+          )}
+        </span>
+        <span className="switch-track">
+          <span className="switch-thumb"></span>
+        </span>
+      </button>
     </>
   );
 }

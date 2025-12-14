@@ -4,6 +4,7 @@ import { useAuth } from '../Contexts/AuthContext';
 import { signOut } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import ThemeToggle from './ui/ThemeToggle';
+import { LayoutDashboard, PlusCircle, Package, FileText } from 'lucide-react';
 
 export default function DashboardLayout({ children }) {
   const { currentUser } = useAuth();
@@ -57,25 +58,28 @@ export default function DashboardLayout({ children }) {
             color: isActive('/dashboard') ? '#fff' : '#d1d5db',
             textDecoration: 'none',
             fontSize: '15px',
-            display: 'block',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
             transition: '0.2s',
             backgroundColor: isActive('/dashboard') ? 'rgba(255,255,255,0.12)' : 'transparent'
           }}
           onMouseEnter={(e) => {
             if (!isActive('/dashboard')) {
-              e.target.style.backgroundColor = 'rgba(255,255,255,0.12)';
-              e.target.style.color = '#fff';
-              e.target.style.transform = 'translateX(3px)';
+              e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
+              e.currentTarget.style.color = '#fff';
+              e.currentTarget.style.transform = 'translateX(3px)';
             }
           }}
           onMouseLeave={(e) => {
             if (!isActive('/dashboard')) {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.color = '#d1d5db';
-              e.target.style.transform = 'translateX(0)';
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = '#d1d5db';
+              e.currentTarget.style.transform = 'translateX(0)';
             }
           }}
         >
+          <LayoutDashboard size={18} />
           Dashboard
         </Link>
 
@@ -88,25 +92,28 @@ export default function DashboardLayout({ children }) {
             color: isActive('/dashboard/add-product') ? '#fff' : '#d1d5db',
             textDecoration: 'none',
             fontSize: '15px',
-            display: 'block',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
             transition: '0.2s',
             backgroundColor: isActive('/dashboard/add-product') ? 'rgba(255,255,255,0.12)' : 'transparent'
           }}
           onMouseEnter={(e) => {
             if (!isActive('/dashboard/add-product')) {
-              e.target.style.backgroundColor = 'rgba(255,255,255,0.12)';
-              e.target.style.color = '#fff';
-              e.target.style.transform = 'translateX(3px)';
+              e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
+              e.currentTarget.style.color = '#fff';
+              e.currentTarget.style.transform = 'translateX(3px)';
             }
           }}
           onMouseLeave={(e) => {
             if (!isActive('/dashboard/add-product')) {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.color = '#d1d5db';
-              e.target.style.transform = 'translateX(0)';
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = '#d1d5db';
+              e.currentTarget.style.transform = 'translateX(0)';
             }
           }}
         >
+          <PlusCircle size={18} />
           Add Product
         </Link>
 
@@ -119,25 +126,28 @@ export default function DashboardLayout({ children }) {
             color: isActive('/dashboard/inventory') ? '#fff' : '#d1d5db',
             textDecoration: 'none',
             fontSize: '15px',
-            display: 'block',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
             transition: '0.2s',
             backgroundColor: isActive('/dashboard/inventory') ? 'rgba(255,255,255,0.12)' : 'transparent'
           }}
           onMouseEnter={(e) => {
             if (!isActive('/dashboard/inventory')) {
-              e.target.style.backgroundColor = 'rgba(255,255,255,0.12)';
-              e.target.style.color = '#fff';
-              e.target.style.transform = 'translateX(3px)';
+              e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
+              e.currentTarget.style.color = '#fff';
+              e.currentTarget.style.transform = 'translateX(3px)';
             }
           }}
           onMouseLeave={(e) => {
             if (!isActive('/dashboard/inventory')) {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.color = '#d1d5db';
-              e.target.style.transform = 'translateX(0)';
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = '#d1d5db';
+              e.currentTarget.style.transform = 'translateX(0)';
             }
           }}
         >
+          <Package size={18} />
           Inventory List
         </Link>
 
@@ -150,25 +160,28 @@ export default function DashboardLayout({ children }) {
             color: isActive('/dashboard/logs') ? '#fff' : '#d1d5db',
             textDecoration: 'none',
             fontSize: '15px',
-            display: 'block',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
             transition: '0.2s',
             backgroundColor: isActive('/dashboard/logs') ? 'rgba(255,255,255,0.12)' : 'transparent'
           }}
           onMouseEnter={(e) => {
             if (!isActive('/dashboard/logs')) {
-              e.target.style.backgroundColor = 'rgba(255,255,255,0.12)';
-              e.target.style.color = '#fff';
-              e.target.style.transform = 'translateX(3px)';
+              e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
+              e.currentTarget.style.color = '#fff';
+              e.currentTarget.style.transform = 'translateX(3px)';
             }
           }}
           onMouseLeave={(e) => {
             if (!isActive('/dashboard/logs')) {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.color = '#d1d5db';
-              e.target.style.transform = 'translateX(0)';
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = '#d1d5db';
+              e.currentTarget.style.transform = 'translateX(0)';
             }
           }}
         >
+          <FileText size={18} />
           Activity Logs
         </Link>
 

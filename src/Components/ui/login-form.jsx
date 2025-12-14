@@ -28,22 +28,29 @@ export default function LoginForm() {
   }
 
   return (
-    <div style={{ width: "400px", margin: "0 auto" }}>
-      <div 
-        className="rounded-xl shadow-lg relative"
-        style={{
-          backgroundColor: "var(--card)",
-          color: "var(--text-dark)",
-          width: "400px",
-          padding: "30px",
-          textAlign: "center"
-        }}
-      >
+    <>
+      <style>{`
+        #email::placeholder,
+        #password::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+      `}</style>
+      <div style={{ width: "400px", margin: "0 auto" }}>
+        <div 
+          className="rounded-xl shadow-lg relative"
+          style={{
+            backgroundColor: "#6b7280",
+            color: "#ffffff",
+            width: "400px",
+            padding: "30px",
+            textAlign: "center"
+          }}
+        >
         <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text-dark)", marginBottom: "8px" }}>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "#ffffff", marginBottom: "8px" }}>
             SMARTSTOCK
           </h2>
-          <p className="text-sm" style={{ color: "var(--text-light)", margin: "0 0 25px", fontSize: "14px" }}>
+          <p className="text-sm" style={{ color: "#ffffff", margin: "0 0 25px", fontSize: "14px" }}>
             Login to continue
           </p>
         </div>
@@ -63,8 +70,8 @@ export default function LoginForm() {
               border: "1px solid #ccc",
               borderRadius: "8px",
               fontSize: "14px",
-              backgroundColor: "var(--card)",
-              color: "var(--text-dark)"
+              backgroundColor: "#6b7280",
+              color: "#ffffff"
             }}
             required
           />
@@ -84,8 +91,8 @@ export default function LoginForm() {
                 border: "1px solid #ccc",
                 borderRadius: "8px",
                 fontSize: "14px",
-                backgroundColor: "var(--card)",
-                color: "var(--text-dark)"
+                backgroundColor: "#6b7280",
+                color: "#ffffff"
               }}
               required
             />
@@ -101,7 +108,7 @@ export default function LoginForm() {
                 background: "transparent",
                 border: "none",
                 cursor: "pointer",
-                color: "var(--text-light)"
+                color: "#ffffff"
               }}
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -122,8 +129,8 @@ export default function LoginForm() {
             style={{
               width: "100%",
               padding: "12px",
-              background: "#1e1e2d",
-              color: "white",
+              background: "#000000",
+              color: "#ffffff",
               border: "none",
               borderRadius: "8px",
               fontSize: "15px",
@@ -142,13 +149,13 @@ export default function LoginForm() {
           </button>
         </form>
 
-        <div className="mt-4 text-sm" style={{ color: "var(--text-light)", fontSize: "14px", marginTop: "15px" }}>
+        <div className="mt-4 text-sm" style={{ color: "#ffffff", fontSize: "14px", marginTop: "15px" }}>
           Don't have an account?{" "}
           <Link 
             to="/register" 
             className="font-semibold"
             style={{ 
-              color: "#1e1e2d",
+              color: "#ffffff",
               textDecoration: "none",
               fontWeight: "bold"
             }}
@@ -158,5 +165,6 @@ export default function LoginForm() {
         </div>
       </div>
     </div>
+    </>
   )
 }
